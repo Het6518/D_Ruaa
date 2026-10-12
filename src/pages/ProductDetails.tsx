@@ -4,11 +4,10 @@ import { Accordion } from "../components/Accordion";
 import { EnquiryButton } from "../components/EnquiryButton";
 import { ProductGallery } from "../components/ProductGallery";
 import { ProductGrid } from "../components/ProductGrid";
-import { categoryLabel } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import type { Product } from "../types/product";
-import { getProductBySlug, getRelatedProducts } from "../utils/productService";
+import { categoryLabel, getProductBySlug, getRelatedProducts } from "../utils/productService";
 import { usePageMeta } from "../utils/usePageMeta";
 
 const pills = (items?: string[]) =>

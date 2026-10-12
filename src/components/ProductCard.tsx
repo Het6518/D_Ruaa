@@ -2,11 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { Product } from "../types/product";
-
-export const categoryLabel = (product: Product) => (product.category === "fragrance" ? "Fragrance" : "Scented Candle");
-
-// Pulls the "MRP Rs. 250" entry out of the sizes list so it can be shown as a price.
-export const getMrp = (product: Product) => product.sizes?.find((size) => size.startsWith("MRP"))?.replace("MRP", "").trim();
+import { categoryLabel, getMrp } from "../utils/productService";
 
 export function ProductCard({ product, index }: { product: Product; index?: number }) {
   const [loaded, setLoaded] = useState(false);
