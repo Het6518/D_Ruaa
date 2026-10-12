@@ -1,5 +1,21 @@
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 
 export function SearchBar({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  return <label className="relative block"><span className="sr-only">Search products</span><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" size={18} /><input value={value} onChange={(event) => onChange(event.target.value)} placeholder="Search products..." className="w-full border border-border bg-white/70 py-4 pl-12 pr-4 text-sm shadow-soft transition focus:border-clay" /></label>;
+  return (
+    <label className="relative block">
+      <span className="sr-only">Search products</span>
+      <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-muted" size={16} />
+      <input
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder="Search by name, note or mood…"
+        className="w-full rounded-full border border-border bg-ivory py-3.5 pl-12 pr-11 text-sm transition-colors placeholder:text-muted/70 focus:border-clay focus:outline-none"
+      />
+      {value && (
+        <button type="button" onClick={() => onChange("")} className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-muted hover:text-charcoal" aria-label="Clear search">
+          <X size={13} />
+        </button>
+      )}
+    </label>
+  );
 }
