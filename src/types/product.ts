@@ -17,6 +17,7 @@ export type Product = {
   profile?: string[];
   notes?: ProductNotes;
   sizes?: string[];
+  variants?: string[]; // selectable options, e.g. fragrance blends, chosen when adding to cart
   applications?: string[];
   usageInfo?: string;
   burnTime?: string;

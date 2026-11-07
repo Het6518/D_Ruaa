@@ -20,6 +20,7 @@ export const products: Product[] = [
       base: ["Zenou: Lemongrass, Lemon, Oud", "Aurella: Tuberose, Jasmine, Neroli", "Ocean Breeze: Fresh aquatic blend"],
     },
     sizes: ["10 ML", "MRP Rs. 250", "Bulk 20-50 qty Rs. 238", "Bulk above 50 qty Rs. 213"],
+    variants: ["The Radiant Oud", "Candy Eclat", "Carnivelle", "Florene", "Zenou", "Aurella", "Ocean Breeze"],
     applications: ["Car fragrance", "Small spaces", "Gifting"],
     usageInfo: "Hang securely in the car. Avoid direct contact with dashboard, polished surfaces, upholstery and clothing.",
     images: ["/i3.jpeg", "/i2.jpeg", "/i4.jpeg"],

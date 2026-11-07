@@ -22,7 +22,7 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-[0.18em]">Explore</h2>
           <div className="mt-5 grid gap-3 text-sm text-muted">
-            <Link to="/">Home</Link><Link to="/catalogue">Catalogue</Link><Link to="/fragrances">Fragrances</Link><Link to="/candles">Candles</Link><Link to="/about">About</Link>
+            <Link to="/">Home</Link><Link to="/catalogue">Catalogue</Link><Link to="/fragrances">Fragrances</Link><Link to="/candles">Candles</Link><Link to="/moods">Shop by Mood</Link><Link to="/about">About</Link>
           </div>
         </div>
         <div>
@@ -35,7 +35,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-border py-5 text-center text-xs text-muted">� 2026 Fragrances by D'Ruaa. All rights reserved.</div>
+      <div className="border-t border-border py-5 text-center text-xs text-muted">© 2026 Fragrances by D'Ruaa. All rights reserved.</div>
     </footer>
   );
 }
