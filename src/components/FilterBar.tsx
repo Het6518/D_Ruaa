@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import type { ProductCategory } from "../types/product";
+
 
 type Props = { category: string; family: string; families: string[]; onCategory: (value: string) => void; onFamily: (value: string) => void; showCategories?: boolean };
 const categories: Array<[string, string]> = [["all", "All"], ["fragrance", "Fragrances"], ["candle", "Candles"]];
@@ -12,8 +12,10 @@ export function FilterBar({ category, family, families, onCategory, onFamily, sh
           {categories.map(([value, label]) => (
             <button
               key={value}
-              onClick={() => onCategory(value as ProductCategory | "all")}
-              className={`rounded-full px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-500 ${category === value ? "bg-charcoal text-ivory shadow-soft" : "text-muted hover:text-charcoal"}`}
+              type="button"
+              aria-pressed={category === value}
+              onClick={() => onCategory(value)}
+              className={`rounded-full px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] sm:px-4 transition-all duration-500 ${category === value ? "bg-charcoal text-ivory shadow-soft" : "text-muted hover:text-charcoal"}`}
             >
               {label}
             </button>
@@ -26,7 +28,7 @@ export function FilterBar({ category, family, families, onCategory, onFamily, sh
           <select
             value={family}
             onChange={(event) => onFamily(event.target.value)}
-            className="appearance-none rounded-full border border-border bg-ivory py-3 pl-5 pr-11 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal focus:border-clay focus:outline-none"
+            className="appearance-none rounded-full border border-border bg-ivory py-3 pl-5 pr-11 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal focus:border-clay"
           >
             <option value="all">All families</option>
             {families.map((item) => <option key={item} value={item}>{item}</option>)}

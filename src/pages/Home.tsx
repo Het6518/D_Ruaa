@@ -49,15 +49,15 @@ export function Home() {
   const candleCount = getProductsByCategory("candle").length;
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       {/* Hero */}
       <section className="grain relative overflow-hidden">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-linen/70 blur-3xl" />
         <div className="pointer-events-none absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-cream blur-3xl" />
-        <div className="container-px relative z-10 mx-auto grid max-w-[88rem] items-center gap-14 pb-20 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-28 lg:pt-16">
+        <div className="container-px relative z-10 mx-auto grid max-w-[80rem] items-center gap-14 pb-20 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-28 lg:pt-16">
           <div>
             <p className="eyebrow rise">The Art of Fragrance</p>
-            <h1 className="mt-7 font-display text-[3.4rem] font-medium leading-[0.92] tracking-[-0.02em] sm:text-8xl xl:text-[7.4rem]">
+            <h1 className="editorial-title mt-6">
               <span className="rise block" style={{ animationDelay: "120ms" }}>Scents that</span>
               <span className="rise block" style={{ animationDelay: "240ms" }}>turn <em className="font-normal text-clay">spaces</em></span>
               <span className="rise block" style={{ animationDelay: "360ms" }}>into experiences.</span>
@@ -69,8 +69,8 @@ export function Home() {
               <Link to="/catalogue" className="btn-dark group">Explore Collection <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" /></Link>
               <Link to="/contact" className="btn-outline">Enquire Now</Link>
             </div>
-            <dl className="rise mt-14 grid max-w-lg grid-cols-3 divide-x divide-border border-y border-border py-5" style={{ animationDelay: "760ms" }}>
-              {[["7", "Signature blends"], ["100%", "Handcrafted"], ["Bulk", "& gifting orders"]].map(([value, label]) => (
+            <dl className="rise mt-10 grid max-w-sm grid-cols-2 divide-x divide-border border-y border-border py-5" style={{ animationDelay: "760ms" }}>
+              {[ ["100%", "Handcrafted"], ["Bulk", "& gifting orders"]].map(([value, label]) => (
                 <div key={label} className="px-4 first:pl-0">
                   <dt className="font-display text-3xl font-medium text-charcoal">{value}</dt>
                   <dd className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">{label}</dd>
@@ -80,7 +80,7 @@ export function Home() {
           </div>
 
           <div className="relative mx-auto w-full max-w-xl lg:mr-0">
-            <div className="unveil arch overflow-hidden shadow-[0_40px_80px_-30px_rgba(58,47,40,0.45)]">
+            <div className="photo-frame unveil shadow-soft">
               <img src="/i3.jpeg" alt="D'Ruaa car fragrance bottles in warm sunlight" className="aspect-[4/5] w-full object-cover" />
             </div>
             <div className="float absolute -bottom-8 -left-4 w-36 overflow-hidden rounded-t-full border-[6px] border-ivory shadow-soft sm:-left-12 sm:w-48">
@@ -128,14 +128,14 @@ export function Home() {
 
       {/* Collections */}
       <section className="container-px pb-20 sm:pb-28 lg:pb-36">
-        <div className="mx-auto max-w-[88rem]">
+        <div className="mx-auto max-w-[80rem]">
           <SectionHeading eyebrow="Collections" title={<>Two ways to <em className="font-normal text-clay">fill a room.</em></>} align="center" />
           <div className="mt-16 grid gap-8 md:grid-cols-2 lg:gap-14">
             <Reveal>
-              <CategoryCard number="I." title="Fragrances" text="Car perfumes, wardrobe sachets and home diffusers in D'Ruaa's signature blends." image="/i2.jpeg" href="/fragrances" count={fragranceCount} />
+              <CategoryCard title="Fragrances" text="Car perfumes, wardrobe sachets and home diffusers in D'Ruaa's signature blends." image="/i2.jpeg" href="/fragrances" count={fragranceCount} />
             </Reveal>
-            <Reveal delay={150} className="md:mt-24">
-              <CategoryCard number="II." title="Candles" text="Hand-poured candles designed to bring warmth, character and beautiful aromas into your space." image="/i9.jpeg" href="/candles" count={candleCount} />
+            <Reveal delay={150} className="lg:mt-10">
+              <CategoryCard title="Candles" text="Hand-poured candles designed to bring warmth, character and beautiful aromas into your space." image="/i9.jpeg" href="/candles" count={candleCount} />
             </Reveal>
           </div>
         </div>
@@ -143,7 +143,7 @@ export function Home() {
 
       {/* Signature blends */}
       <section className="grain bg-linen/50">
-        <div className="container-px section-y relative z-10 mx-auto grid max-w-[88rem] gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+        <div className="container-px section-y relative z-10 mx-auto grid max-w-[80rem] gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading eyebrow="The Signature Blends" title={<>Seven scents, <em className="font-normal text-clay">seven moods.</em></>} text="Our signature blends, available as 10 ML hanging car fragrances — each composed around a single feeling." />
             <Reveal delay={150} className="mt-10 hidden overflow-hidden rounded-t-full lg:block">
@@ -153,8 +153,8 @@ export function Home() {
           <ol className="border-t border-charcoal/15">
             {blends.map((blend, i) => (
               <Reveal as="li" key={blend.name} delay={i * 60}>
-                <Link to="/product/car-fragrances-10ml" className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-charcoal/15 py-7 transition-colors duration-500 hover:bg-ivory/60 sm:gap-8 sm:px-4">
-                  <span className="font-display text-base italic text-muted">0{i + 1}</span>
+                <Link to="/product/car-fragrances-10ml" className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 border-b border-charcoal/15 py-7 transition-colors duration-500 hover:bg-ivory/60 sm:gap-8 sm:px-4">
+
                   <div>
                     <h3 className="font-display text-3xl font-medium transition-all duration-500 group-hover:translate-x-2 group-hover:text-clay sm:text-[2.6rem]">{blend.name}</h3>
                     <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">{blend.notes}</p>
@@ -174,27 +174,27 @@ export function Home() {
 
       {/* Featured */}
       <section className="container-px section-y">
-        <div className="mx-auto max-w-[88rem]">
+        <div className="mx-auto max-w-[80rem]">
           <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
             <SectionHeading eyebrow="Featured" title={<>Featured <em className="font-normal text-clay">scents.</em></>} text="A small selection from the current catalogue." />
             <Reveal>
               <Link to="/catalogue" className="btn-outline group">View all <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" /></Link>
             </Reveal>
           </div>
-          <div className="mt-16"><ProductGrid products={featured} numbered /></div>
+          <div className="mt-16"><ProductGrid products={featured} /></div>
         </div>
       </section>
 
       {/* Values */}
       <section className="container-px pb-20 sm:pb-28 lg:pb-36">
-        <div className="mx-auto max-w-[88rem]">
+        <div className="mx-auto max-w-[80rem]">
           <SectionHeading eyebrow="Why D'Ruaa" title={<>Quiet details, <em className="font-normal text-clay">clear discovery.</em></>} align="center" />
           <div className="mt-16 grid gap-px overflow-hidden border-y border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {values.map(([Icon, title, text], i) => (
               <Reveal key={title} delay={i * 100} className="group bg-ivory px-2 py-10 sm:px-8">
                 <div className="flex items-center justify-between">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cream text-clay transition-all duration-500 group-hover:bg-clay group-hover:text-ivory"><Icon size={22} strokeWidth={1.5} /></span>
-                  <span className="font-display text-5xl italic text-border">0{i + 1}</span>
+
                 </div>
                 <h3 className="mt-8 font-display text-[1.75rem] font-medium">{title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted">{text}</p>
@@ -206,7 +206,7 @@ export function Home() {
 
       {/* Your space, your scent */}
       <section className="container-px pb-20 sm:pb-28 lg:pb-36">
-        <div className="mx-auto grid max-w-[88rem] items-center gap-14 lg:grid-cols-2 lg:gap-24">
+        <div className="mx-auto grid max-w-[80rem] items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <Reveal className="relative order-2 lg:order-1">
             <img src="/i8.jpeg" alt="Dusk and Spice D'Ruaa candle" loading="lazy" className="aspect-[4/5] w-[82%] rounded-[2rem] object-cover" />
             <img src="/i5.jpeg" alt="D'Ruaa wardrobe sachet" loading="lazy" className="absolute -bottom-10 right-0 aspect-square w-[46%] rounded-t-full border-[8px] border-ivory object-cover shadow-soft" />

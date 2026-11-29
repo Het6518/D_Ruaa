@@ -14,8 +14,8 @@ export function Footer() {
 
   return (
     <footer className="grain overflow-hidden bg-charcoal text-ivory">
-      <div className="container-px relative z-10 mx-auto max-w-[88rem] pt-20">
-        <div className="grid gap-14 border-b border-ivory/10 pb-16 lg:grid-cols-[1.4fr_0.8fr_1fr]">
+      <div className="container-px relative z-10 editorial-shell pt-12 sm:pt-16">
+        <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
             <div className="flex items-center gap-4">
               <img src="/logo.jpeg" alt="Fragrances by D'Ruaa logo" className="h-14 w-14 rounded-full object-contain" />
@@ -33,7 +33,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-clay">Explore</h2>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-linen">Explore</h2>
             <ul className="mt-6 grid gap-3">
               {explore.map(([label, href]) => (
                 <li key={href}><Link to={href} className="link-line text-sm text-linen/80 hover:text-ivory">{label}</Link></li>
@@ -42,13 +42,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-clay">Connect</h2>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-linen">Connect</h2>
             <ul className="mt-6 grid gap-4">
               {connect.map(({ icon: Icon, label, href }) => (
                 <li key={label}>
                   <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="group flex items-center gap-4 text-sm text-linen/80 transition-colors hover:text-ivory">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ivory/15 transition-colors group-hover:border-clay group-hover:bg-clay"><Icon size={15} /></span>
-                    <span className="break-all">{label}</span>
+                    <span className="break-words">{label}</span>
                   </a>
                 </li>
               ))}

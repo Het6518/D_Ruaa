@@ -1,117 +1,87 @@
+
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { businessConfig } from "../data/config";
 
-const leftItems = [["Catalogue", "/catalogue"], ["Fragrances", "/fragrances"], ["Candles", "/candles"]];
-const rightItems = [["About", "/about"], ["Contact", "/contact"]];
-const allItems = [["Home", "/"], ...leftItems, ...rightItems];
-
-const announcements = ["Handcrafted in small batches", "Bulk & corporate gifting enquiries welcome", "Customised fragrances on request", "Enquire directly on WhatsApp"];
-
-function Logo({ onClick }: { onClick?: () => void }) {
-  return (
-    <Link to="/" onClick={onClick} className="group flex items-center gap-3" aria-label="Fragrances by D'Ruaa — Home">
-      <img src="/logo.jpeg" alt="" className="h-11 w-11 shrink-0 rounded-full border border-border object-contain transition-transform duration-700 group-hover:rotate-[8deg]" />
-      <span className="flex flex-col font-display leading-none">
-        <span className="text-[1.6rem] font-semibold tracking-wide">D'Ruaa</span>
-        <span className="mt-1 text-[9px] font-sans font-semibold uppercase tracking-[0.42em] text-muted">Fragrances</span>
-      </span>
-    </Link>
-  );
-}
+const pages = [
+  ["Catalogue", "/catalogue"],
+  ["Fragrances", "/fragrances"],
+  ["Candles", "/candles"],
+  ["About", "/about"],
+  ["Contact", "/contact"],
+];
+const whatsapp = `https://wa.me/${businessConfig.whatsappNumber}`;
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    dialog.current?.close();
+  }, [pathname]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) dialog.current?.close();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
-
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `link-line text-[12px] font-semibold uppercase tracking-[0.2em] transition-colors hover:text-clay ${isActive ? "text-clay after:!scale-x-100" : "text-charcoal"}`;
+    `link-line py-2 text-xs font-semibold uppercase tracking-[0.14em] hover:text-clay ${isActive ? "nav-current text-clay" : ""}`;
 
   return (
     <>
-      <div className="overflow-hidden bg-charcoal py-2.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-linen">
-        <div className="marquee-track marquee-slow">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0" aria-hidden={copy === 1}>
-              {[...announcements, ...announcements].map((text, i) => (
-                <span key={i} className="flex items-center gap-8 px-4">
-                  {text}
-                  <span className="text-clay">✦</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <header className={`sticky top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-border/70 bg-ivory/85 shadow-[0_10px_40px_-20px_rgba(58,47,40,0.25)] backdrop-blur-xl" : "border-b border-transparent bg-ivory"}`}>
-        <nav className={`container-px mx-auto grid max-w-[88rem] grid-cols-[1fr_auto_1fr] items-center transition-all duration-500 ${scrolled ? "py-2.5" : "py-4"}`}>
-          <div className="hidden items-center gap-9 lg:flex">
-            {leftItems.map(([label, href]) => <NavLink key={href} to={href} className={navClass}>{label}</NavLink>)}
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-ivory focus:px-5 focus:py-3">Skip to content</a>
+      <Link to="/contact" className="block bg-charcoal px-4 py-2 text-center text-[11px] font-medium tracking-wider text-linen hover:text-ivory">
+        Bulk, corporate and custom gifting enquiries <ArrowUpRight size={12} className="ml-1 inline" aria-hidden="true" />
+      </Link>
+      <header className="sticky top-0 z-50 border-b border-border bg-ivory/95 backdrop-blur-lg">
+        <nav aria-label="Main navigation" className="container-px editorial-shell flex min-h-[4.375rem] items-center justify-between gap-5">
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Fragrances by D'Ruaa home">
+            <img src="/logo.jpeg" alt="" className="h-10 w-10 rounded-full border border-border object-contain" />
+            <span className="flex flex-col font-display leading-none">
+              <span className="text-[1.8rem] font-semibold">D'Ruaa</span>
+              <span className="mt-1 font-sans text-[9px] font-semibold uppercase tracking-[0.29em] text-muted">Fragrances</span>
+            </span>
+          </Link>
+          <div className="hidden items-center gap-6 lg:flex xl:gap-9">
+            {pages.map(([label, href]) => <NavLink key={href} to={href} className={navClass}>{label}</NavLink>)}
           </div>
-          <button className="flex h-11 w-11 items-center justify-center rounded-full border border-border lg:hidden" onClick={() => setOpen(true)} aria-label="Open navigation">
-            <Menu size={18} />
-          </button>
-
-          <Logo />
-
-          <div className="flex items-center justify-end gap-9">
-            <div className="hidden items-center gap-9 lg:flex">
-              {rightItems.map(([label, href]) => <NavLink key={href} to={href} className={navClass}>{label}</NavLink>)}
-            </div>
-            <a href={`https://wa.me/${businessConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="btn-dark hidden !px-5 !py-3 !text-[11px] lg:inline-flex">
-              Enquire <ArrowUpRight size={14} />
-            </a>
-            <a href={`https://wa.me/${businessConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-charcoal text-ivory lg:hidden" aria-label="Enquire on WhatsApp">
-              <ArrowUpRight size={18} />
-            </a>
+          <div className="flex items-center gap-2">
+            <a href={whatsapp} target="_blank" rel="noreferrer" className="btn-dark hidden sm:inline-flex">Enquire <ArrowUpRight size={15} /></a>
+            <button type="button" className="icon-ring lg:hidden" onClick={() => dialog.current?.showModal()} aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-navigation">
+              <Menu size={19} />
+            </button>
           </div>
         </nav>
       </header>
 
-      {/* Full-screen mobile menu */}
-      <div className={`fixed inset-0 z-[60] flex flex-col bg-charcoal text-ivory transition-all duration-700 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`} style={{ transitionTimingFunction: "var(--ease-luxe)" }}>
-        <div className="container-px flex items-center justify-between py-5">
-          <span className="font-display text-2xl font-semibold">D'Ruaa</span>
-          <button className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25" onClick={() => setOpen(false)} aria-label="Close navigation">
-            <X size={18} />
-          </button>
+      <dialog id="mobile-navigation" ref={dialog} aria-label="Navigation" className="mobile-nav fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-charcoal text-ivory">
+        <div className="container-px mx-auto flex min-h-full max-w-xl flex-col py-5">
+          <div className="flex items-center justify-between">
+            <span className="font-display text-3xl font-semibold">D'Ruaa</span>
+            <button type="button" autoFocus className="icon-ring border-ivory/30" onClick={() => dialog.current?.close()} aria-label="Close navigation"><X size={18} /></button>
+          </div>
+          <nav aria-label="Mobile navigation" className="my-auto py-8">
+            {[["Home", "/"], ...pages].map(([label, href]) => (
+              <NavLink
+                key={href}
+                to={href}
+                end={href === "/"}
+                onClick={() => dialog.current?.close()}
+                className={({ isActive }) => `flex items-center justify-between border-b border-ivory/15 py-3 font-display text-4xl ${isActive ? "italic text-linen" : "text-ivory"}`}
+              >
+                {label}<ArrowUpRight size={17} aria-hidden="true" />
+              </NavLink>
+            ))}
+          </nav>
+          <a href={whatsapp} target="_blank" rel="noreferrer" className="btn-light self-start">Enquire on WhatsApp <ArrowUpRight size={15} /></a>
         </div>
-        <div className="container-px flex flex-1 flex-col justify-center gap-1">
-          {allItems.map(([label, href], i) => (
-            <NavLink
-              key={href}
-              to={href}
-              end={href === "/"}
-              className={({ isActive }) => `group flex items-baseline gap-5 py-2 font-display text-5xl font-medium transition-all duration-700 ${isActive ? "text-clay" : "text-ivory"} ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
-              style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
-            >
-              <span className="font-sans text-[11px] font-semibold tracking-[0.2em] text-linen/50">0{i + 1}</span>
-              <span className="italic transition-transform duration-500 group-hover:translate-x-2">{label}</span>
-            </NavLink>
-          ))}
-        </div>
-        <div className="container-px flex flex-wrap gap-x-6 gap-y-2 border-t border-ivory/10 py-6 text-xs uppercase tracking-[0.2em] text-linen/70">
-          <a href={businessConfig.instagramUrl} target="_blank" rel="noreferrer">Instagram</a>
-          <a href={`https://wa.me/${businessConfig.whatsappNumber}`} target="_blank" rel="noreferrer">WhatsApp</a>
-          <a href={`tel:${businessConfig.phone.replace(/\s/g, "")}`}>{businessConfig.phone}</a>
-        </div>
-      </div>
+      </dialog>
     </>
   );
 }

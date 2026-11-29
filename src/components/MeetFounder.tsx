@@ -5,12 +5,12 @@ const pillars = ["Handcrafted in small batches", "Carefully sourced notes", "Mad
 export function MeetFounder() {
   return (
     <section className="grain overflow-hidden bg-charcoal text-ivory">
-      <div className="container-px section-y relative z-10 mx-auto grid max-w-[88rem] items-center gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+      <div className="container-px section-y relative z-10 mx-auto grid max-w-[80rem] items-center gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
         <Reveal className="relative mx-auto w-full max-w-md">
           <div className="arch overflow-hidden border border-ivory/10 p-3">
             <img src="/founder.jpeg" alt="Founder of Fragrances by D'Ruaa" loading="lazy" className="arch aspect-[3/4] w-full object-cover" />
           </div>
-          <div className="absolute -bottom-6 -right-2 rounded-full bg-clay px-6 py-4 text-center shadow-2xl sm:-right-8">
+          <div className="absolute -bottom-3 right-0 rounded-full bg-clay px-5 py-3 text-center shadow-2xl sm:-right-5">
             <p className="font-display text-xl italic leading-none">Founder</p>
             <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.3em] text-linen">& Artisan</p>
           </div>
@@ -36,10 +36,10 @@ export function MeetFounder() {
             <img src="/signature.gif" alt="" className="mt-6 h-20 w-auto opacity-80 mix-blend-screen" loading="lazy" />
           </Reveal>
           <Reveal delay={250} className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-ivory/10 bg-ivory/10 sm:grid-cols-3">
-            {pillars.map((pillar, i) => (
+            {pillars.map((pillar) => (
               <div key={pillar} className="bg-charcoal p-5">
-                <span className="font-display text-sm italic text-clay">0{i + 1}</span>
-                <p className="mt-2 text-[11px] font-semibold uppercase leading-5 tracking-[0.2em] text-linen/85">{pillar}</p>
+
+                <p className="text-[11px] font-semibold uppercase leading-5 tracking-[0.2em] text-linen/85">{pillar}</p>
               </div>
             ))}
           </Reveal>

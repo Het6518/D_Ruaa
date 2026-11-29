@@ -1,78 +1,99 @@
-import { useMemo } from "react";
+
 import { Link, useSearchParams } from "react-router-dom";
 import { CTASection } from "../components/CTASection";
+import { EditorialHero } from "../components/EditorialHero";
 import { FilterBar } from "../components/FilterBar";
-import { ProductGrid } from "../components/ProductGrid";
+import { EmptyProducts, ProductGrid } from "../components/ProductGrid";
 import { SearchBar } from "../components/SearchBar";
 import { getProducts } from "../utils/productService";
 import { usePageMeta } from "../utils/usePageMeta";
 import type { ProductCategory } from "../types/product";
 
 const heroes = {
-  all: { eyebrow: "The Catalogue", title: <>Explore our <em className="font-normal text-clay">collection.</em></>, text: "Fragrance products and hand-poured scented candles from Fragrances by D'Ruaa — every piece made in small batches.", images: ["/i3.jpeg", "/i9.jpeg", "/i7.jpeg"] },
-  fragrance: { eyebrow: "Collection I.", title: <>Fragrance <em className="font-normal text-clay">products.</em></>, text: "Car perfumes, wardrobe sachets and home diffusers carrying D'Ruaa's signature blends into every space you move through.", images: ["/i2.jpeg", "/i5.jpeg", "/i1.jpeg"] },
-  candle: { eyebrow: "Collection II.", title: <>Scented <em className="font-normal text-clay">candles.</em></>, text: "Hand-poured candles, dressed with botanicals and spice — designed for warm evenings, festive corners and thoughtful gifting.", images: ["/i9.jpeg", "/i8.jpeg", "/i7.jpeg"] },
+  all: {
+    label: "The Catalogue",
+    name: "Our Collection",
+    title: <>Find your <em className="text-clay">signature scent.</em></>,
+    description: "Explore handcrafted fragrances for your car, wardrobe and home, alongside candles poured in small batches.",
+    image: { src: "/i3.jpeg", alt: "D'Ruaa hanging car fragrances" },
+  },
+  fragrance: {
+    label: "Fragrances",
+    name: "Fragrances",
+    title: <>Scent for <em className="text-clay">every space.</em></>,
+    description: "Discover car perfumes, wardrobe sachets and home diffusers featuring D'Ruaa's signature blends.",
+    image: { src: "/i2.jpeg", alt: "D'Ruaa fragrance bottles" },
+  },
+  candle: {
+    label: "Scented Candles",
+    name: "Scented Candles",
+    title: <>A softer <em className="text-clay">kind of glow.</em></>,
+    description: "Shop hand-poured candles dressed with botanicals and spice, made for quiet evenings and thoughtful gifting.",
+    image: { src: "/i9.jpeg", alt: "D'Ruaa Peony Bloom scented candle" },
+  },
 };
 
 export function Catalogue({ fixedCategory }: { fixedCategory?: ProductCategory }) {
   const [params, setParams] = useSearchParams();
+  const hero = heroes[fixedCategory ?? "all"];
+  usePageMeta(`${hero.name} | Fragrances by D'Ruaa`, hero.description);
+
   const q = params.get("q") ?? "";
+  const query = q.trim().toLowerCase();
   const category = fixedCategory ?? params.get("category") ?? "all";
   const family = params.get("family") ?? "all";
-  const title = fixedCategory === "fragrance" ? "Fragrance Products" : fixedCategory === "candle" ? "Scented Candles" : "Explore Our Collection";
-  const hero = heroes[fixedCategory ?? "all"];
-  usePageMeta(`${title} | Fragrances by D'Ruaa`, `Browse ${title.toLowerCase()} from Fragrances by D'Ruaa.`);
-  const allProducts = getProducts();
-  const inCategory = allProducts.filter((p) => category === "all" || p.category === category);
-  const families = [...new Set(inCategory.map((p) => p.fragranceFamily).filter(Boolean))] as string[];
-  const filtered = useMemo(() => allProducts.filter((product) => {
-    const haystack = [product.name, product.shortDescription, product.description, product.category, product.fragranceFamily, ...(product.profile ?? []), ...(product.notes?.top ?? []), ...(product.notes?.heart ?? []), ...(product.notes?.base ?? [])].join(" ").toLowerCase();
-    return (!q || haystack.includes(q.toLowerCase())) && (category === "all" || product.category === category) && (family === "all" || product.fragranceFamily === family);
-  }), [allProducts, q, category, family]);
-  const update = (key: string, value: string) => { const next = new URLSearchParams(params); value && value !== "all" ? next.set(key, value) : next.delete(key); if (fixedCategory && key === "category") return; setParams(next, { replace: true }); };
+  const products = getProducts();
+  const inCategory = products.filter((product) => category === "all" || product.category === category);
+  const families = [...new Set(inCategory.flatMap((product) => product.fragranceFamily ? [product.fragranceFamily] : []))];
+  const filtered = inCategory.filter((product) => {
+    const text = [
+      product.name, product.shortDescription, product.description, product.category, product.fragranceFamily,
+      ...(product.profile ?? []), ...(product.notes?.top ?? []), ...(product.notes?.heart ?? []), ...(product.notes?.base ?? []),
+    ].join(" ").toLowerCase();
+    return text.includes(query) && (family === "all" || product.fragranceFamily === family);
+  });
+
+  function update(key: "q" | "category" | "family", value: string) {
+    const next = new URLSearchParams(params);
+    if (value && (value !== "all" || key === "q")) next.set(key, value);
+    else next.delete(key);
+
+    if (key === "category" && !products.some((product) => product.category === value && product.fragranceFamily === family)) {
+      next.delete("family");
+    }
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
+
+  function reset() {
+    const next = new URLSearchParams(params);
+    for (const key of ["q", "category", "family"]) next.delete(key);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
 
   return (
-    <main>
-      <section className="grain relative overflow-hidden bg-cream/60">
-        <div className="container-px relative z-10 mx-auto grid max-w-[88rem] items-end gap-12 pb-16 pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-20">
-          <div>
-            <nav aria-label="Breadcrumb" className="rise text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">
-              <Link to="/" className="hover:text-clay">Home</Link>
-              <span className="mx-3 text-clay">/</span>
-              <span className="text-charcoal">{fixedCategory ? title : "Catalogue"}</span>
-            </nav>
-            <p className="eyebrow rise mt-10" style={{ animationDelay: "100ms" }}>{hero.eyebrow}</p>
-            <h1 className="rise mt-6 font-display text-6xl font-medium leading-[0.95] tracking-[-0.02em] sm:text-8xl" style={{ animationDelay: "200ms" }}>{hero.title}</h1>
-            <p className="rise mt-7 max-w-lg text-base leading-8 text-muted" style={{ animationDelay: "320ms" }}>{hero.text}</p>
+    <main id="main-content" tabIndex={-1}>
+      <EditorialHero
+        {...hero}
+        breadcrumb={<><Link to="/" className="hover:text-clay">Home</Link><span className="mx-3 text-clay" aria-hidden="true">/</span><span aria-current="page">{hero.name}</span></>}
+      >
+        <a href="#collection" className="btn-dark">Browse products</a>
+      </EditorialHero>
+
+      <section id="collection" aria-labelledby="collection-title" className="container-px scroll-mt-24 pb-16 pt-12 sm:pb-20">
+        <div className="editorial-shell">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 id="collection-title" className="font-display text-4xl font-medium sm:text-5xl">{hero.name}</h2>
+            <p role="status" className="text-sm text-muted">{filtered.length} {filtered.length === 1 ? "piece" : "pieces"}</p>
           </div>
-          <div className="hidden items-end justify-end gap-4 lg:flex">
-            {hero.images.map((src, i) => (
-              <div key={src} className="unveil w-1/3 overflow-hidden rounded-t-full" style={{ animationDelay: `${200 + i * 150}ms` }}>
-                <img src={src} alt="" className={`w-full object-cover ${i === 1 ? "aspect-[3/5]" : "aspect-[3/4]"}`} />
-              </div>
-            ))}
+          <div className="panel mt-5 flex flex-col gap-4 p-3 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+            <FilterBar category={category} family={family} families={families} showCategories={!fixedCategory} onCategory={(value) => update("category", value)} onFamily={(value) => update("family", value)} />
+            <div className="w-full lg:max-w-[19rem]"><SearchBar value={q} onChange={(value) => update("q", value)} /></div>
+          </div>
+          <div className="mt-9">
+            {filtered.length ? <ProductGrid products={filtered} /> : <EmptyProducts onReset={reset} />}
           </div>
         </div>
       </section>
-
-      <div className="sticky top-[68px] z-40 border-y border-border bg-ivory/85 backdrop-blur-xl">
-        <div className="container-px mx-auto flex max-w-[88rem] flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
-          <FilterBar category={category} family={family} families={families} showCategories={!fixedCategory} onCategory={(value) => update("category", value)} onFamily={(value) => update("family", value)} />
-          <div className="flex items-center gap-5">
-            <p className="hidden whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.2em] text-muted sm:block">
-              <span className="text-charcoal">{filtered.length}</span> of {inCategory.length} pieces
-            </p>
-            <div className="w-full lg:w-80"><SearchBar value={q} onChange={(value) => update("q", value)} /></div>
-          </div>
-        </div>
-      </div>
-
-      <section className="container-px py-16 sm:py-20">
-        <div className="mx-auto max-w-[88rem]">
-          <ProductGrid products={filtered} />
-        </div>
-      </section>
-
       <CTASection />
     </main>
   );

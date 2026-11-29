@@ -57,7 +57,7 @@ export function ProductDetails() {
   usePageMeta(product ? `${product.name} | Fragrances by D'Ruaa` : "Product Not Found | Fragrances by D'Ruaa", product ? `Explore ${product.name} from Fragrances by D'Ruaa.` : "Product not found.");
   if (!product)
     return (
-      <main className="container-px section-y mx-auto max-w-3xl text-center">
+      <main id="main-content" tabIndex={-1} className="container-px section-y mx-auto max-w-3xl text-center">
         <p className="font-display text-6xl italic text-clay">✦</p>
         <h1 className="mt-6 font-display text-6xl font-medium">Product not found</h1>
         <p className="mt-4 text-muted">This scent may have moved. Explore the full collection instead.</p>
@@ -75,23 +75,23 @@ export function ProductDetails() {
   const listing = product.category === "fragrance" ? ["Fragrances", "/fragrances"] : ["Candles", "/candles"];
 
   return (
-    <main>
-      <section className="container-px pb-20 pt-10 sm:pb-28">
-        <div className="mx-auto max-w-[88rem]">
-          <nav aria-label="Breadcrumb" className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">
+    <main id="main-content" tabIndex={-1}>
+      <section className="container-px border-b border-border bg-cream/45 pb-16 pt-8 sm:pb-24">
+        <div className="editorial-shell">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-y-2 text-xs text-muted">
             <Link to="/" className="hover:text-clay">Home</Link><span className="mx-3 text-clay">/</span>
             <Link to={listing[1]} className="hover:text-clay">{listing[0]}</Link><span className="mx-3 text-clay">/</span>
-            <span className="text-charcoal">{product.name}</span>
+            <span aria-current="page" className="text-charcoal">{product.name}</span>
           </nav>
 
-          <div className="mt-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-            <div className="lg:sticky lg:top-24 lg:self-start">
-              <ProductGallery images={product.images} name={product.name} />
+          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="lg:self-start [@media(min-width:1024px)_and_(min-height:950px)]:sticky [@media(min-width:1024px)_and_(min-height:950px)]:top-24">
+              <ProductGallery key={product.id} images={product.images} name={product.name} />
             </div>
 
             <div>
-              <p className="eyebrow rise">{categoryLabel(product)}{product.fragranceFamily ? ` · ${product.fragranceFamily}` : ""}</p>
-              <h1 className="rise mt-5 font-display text-5xl font-medium leading-[0.98] tracking-[-0.01em] sm:text-7xl" style={{ animationDelay: "100ms" }}>{product.name}</h1>
+              <p className="eyebrow rise flex-wrap">{categoryLabel(product)}{product.fragranceFamily ? ` · ${product.fragranceFamily}` : ""}</p>
+              <h1 className="editorial-title rise mt-5" style={{ animationDelay: "100ms" }}>{product.name}</h1>
               <p className="rise mt-6 text-[17px] leading-8 text-muted" style={{ animationDelay: "200ms" }}>{product.shortDescription}</p>
 
               {prices[0] && (
@@ -101,28 +101,28 @@ export function ProductDetails() {
                 </p>
               )}
 
-              <div className="rise mt-9 grid gap-3 sm:grid-cols-2" style={{ animationDelay: "400ms" }}>
-                <EnquiryButton product={product} label="Enquire Now" />
-                <EnquiryButton product={product} label="WhatsApp Us" variant="secondary" />
+              <div className="rise mt-8 max-w-sm" style={{ animationDelay: "400ms" }}>
+                <EnquiryButton product={product} label="Enquire on WhatsApp" />
+
               </div>
 
               {product.profile?.length ? (
-                <Reveal className="mt-12">
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-charcoal">Profile</h2>
+                <Reveal className="mt-9 border-t border-border pt-6">
+                  <h2 className="font-display text-3xl font-semibold text-charcoal">Profile</h2>
                   <div className="mt-4">{pills(product.profile)}</div>
                 </Reveal>
               ) : null}
 
               {product.notes && (
-                <Reveal className="mt-12">
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-charcoal">Scent Notes</h2>
+                <Reveal className="mt-9 border-t border-border pt-6">
+                  <h2 className="font-display text-3xl font-semibold text-charcoal">Scent Notes</h2>
                   <div className="mt-5"><NotesPyramid product={product} /></div>
                 </Reveal>
               )}
 
               {(sizes.length > 0 || prices.length > 0) && (
-                <Reveal className="mt-12">
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-charcoal">Sizes & Pricing</h2>
+                <Reveal className="mt-9 border-t border-border pt-6">
+                  <h2 className="font-display text-3xl font-semibold text-charcoal">Sizes & Pricing</h2>
                   {sizes.length > 0 && <div className="mt-4">{pills(sizes)}</div>}
                   {prices.length > 0 && (
                     <dl className="mt-5 overflow-hidden rounded-2xl border border-border">
@@ -137,14 +137,14 @@ export function ProductDetails() {
                 </Reveal>
               )}
 
-              {accordionItems.length > 0 && <Reveal className="mt-12"><Accordion items={accordionItems} /></Reveal>}
+              {accordionItems.length > 0 && <Reveal className="mt-9 border-t border-border pt-6"><Accordion items={accordionItems} /></Reveal>}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="container-px section-y bg-cream/50">
-        <div className="mx-auto max-w-[88rem]">
+      <section className="container-px section-y">
+        <div className="editorial-shell">
           <SectionHeading eyebrow="Related" title={<>You may <em className="font-normal text-clay">also like.</em></>} />
           <div className="mt-14"><ProductGrid products={getRelatedProducts(product, 4)} /></div>
         </div>
