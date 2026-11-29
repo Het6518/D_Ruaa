@@ -1,0 +1,12 @@
+**
+!package.json
+!shared/
+!shared/**
+!backend/
+!backend/package.json
+!backend/package-lock.json
+!backend/server.mjs
+!backend/prisma/
+!backend/prisma/**
+!backend/src/
+!backend/src/**

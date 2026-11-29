@@ -11,6 +11,10 @@ node_modules/
 # Environment variables / Secrets
 # ================================
 .env
+.env.payment
+payment-server/data/
+backend/data/
+/catalogue.pdf
 .env.local
 .env.development.local
 .env.test.local
